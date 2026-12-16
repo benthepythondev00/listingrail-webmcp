@@ -1,0 +1,37 @@
+{
+  "name": "listingrail-webmcp",
+  "version": "1.0.0",
+  "description": "W3C WebMCP client-side browser agent tools (document.modelContext.registerTool / navigator.modelContext) for Listingrail real-estate listings across 22 portals in 13 countries.",
+  "main": "webmcp.js",
+  "files": [
+    "webmcp.js",
+    "schemas/webmcp.json",
+    "llms.txt",
+    "schema.jsonld",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node tests/test_webmcp.mjs",
+    "verify:live": "node examples/node-verify.mjs"
+  },
+  "keywords": [
+    "webmcp",
+    "modelcontext",
+    "mcp",
+    "real-estate-api",
+    "property-listings",
+    "browser-agents",
+    "ai-agents",
+    "listingrail"
+  ],
+  "homepage": "https://listingrail.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/listingrail-webmcp.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+# Listingrail WebMCP Client-Side Agent Tools
+
+> Zero-dependency W3C WebML CG WebMCP client-side agent tool kit for Listingrail (https://listingrail.com/). Registers 8 JSON-Schema tools on document.modelContext.registerTool (with navigator.modelContext compatibility) covering 24 real-estate sources across 22 portals in 13 countries.
+
+## Canonical URLs
+
+- Product homepage: https://listingrail.com/
+- WebMCP manifest: https://listingrail.com/.well-known/webmcp.json
+- WebMCP browser script: https://listingrail.com/webmcp.js
+- API documentation: https://listingrail.com/docs/
+- Pricing & checkout: https://listingrail.com/pricing/
+- Free API key (250 listings/mo, no card): https://listingrail.com/#key
+- Remote MCP server: https://listingrail.com/mcp
+- Managed B2B Data Feeds MCP: https://listingrail.com/mcp/feeds
+- Agent quickstart: https://listingrail.com/agents.md
+- Public SDK repository: https://github.com/benthepythondev00/listingrail-webmcp
+
+## Tools
+
+- `list_sources` (keyless, 0 credits): GET https://listingrail.com/v1/sources
+- `get_demo_listings` (keyless, 0 credits): GET https://listingrail.com/v1/demo
+- `get_feed_sample` (keyless, 0 credits): GET https://listingrail.com/feeds/samples/{source}.json
+- `get_daily_diff_sample` (keyless, 0 credits): GET https://listingrail.com/v1/feed-sample
+- `estimate_plan_and_pricing` (keyless, 0 credits): canonical plan & annual savings estimator
+- `search_listings` (API key, 1 credit/listing): POST https://listingrail.com/v1/listings/search
+- `get_listing_details` (API key, 1 credit): POST https://listingrail.com/v1/listings/details
+- `get_account_usage` (API key, 0 credits): GET https://listingrail.com/v1/account

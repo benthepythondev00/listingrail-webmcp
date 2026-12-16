@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0",
+  "spec": "W3C WebML CG WebMCP Draft (2026-11)",
+  "provider": {
+    "name": "Listingrail",
+    "url": "https://listingrail.com",
+    "description": "Live sale and rental property listings API and WebMCP browser agent tools covering 22 portals (24 sources) across 13 countries in one normalized JSON schema.",
+    "pricingUrl": "https://listingrail.com/pricing/",
+    "docsUrl": "https://listingrail.com/docs/",
+    "signupUrl": "https://listingrail.com/#key"
+  },
+  "runtime": {
+    "scriptUrl": "https://listingrail.com/webmcp.js",
+    "autoRegister": true,
+    "targets": [
+      "document.modelContext.registerTool",
+      "navigator.modelContext.registerTool",
+      "navigator.modelContext.provideContext"
+    ],
+    "globalHandle": "window.__listingrailWebMCP",
+    "remoteFallback": {
+      "listingsMcp": "https://listingrail.com/mcp",
+      "feedsMcp": "https://listingrail.com/mcp/feeds",
+      "serverCard": "https://listingrail.com/.well-known/mcp/server-card.json"
+    }
+  },
+  "tools": [
+    {
+      "name": "list_sources",
+      "title": "List Listingrail property portals",
+      "description": "List all 24 real-estate listing sources across 22 US, UK, EU, and UAE portals with supported countries, sale/rent kinds, accepted filters, and location formats. Keyless and free (0 credits).",
+      "endpoint": "GET https://listingrail.com/v1/sources",
+      "authRequired": false,
+      "costCredits": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": { "type": "string", "description": "Optional 2-letter ISO country code filter (e.g. 'US', 'GB', 'ES', 'DE')." },
+          "kind": { "type": "string", "enum": ["sale", "rent"], "description": "Optional listing type filter." },
+          "details_only": { "type": "boolean", "description": "When true, return only detail-capable sources." }
+        }
+      }
+    },
+    {
+      "name": "get_demo_listings",
+      "title": "Fetch keyless sample property listings",
+      "description": "Read real normalized sample property listings from Listingrail with no API key and 0 credits. Omit source and city to list available portal/city samples.",
+      "endpoint": "GET https://listingrail.com/v1/demo",
+      "authRequired": false,
+      "costCredits": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": true,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string", "description": "Optional portal key (e.g. 'rightmove', 'zillow-rentals', 'idealista')." },
+          "city": { "type": "string", "description": "City name matching a sample from the keyless catalog." },
+          "type": { "type": "string", "enum": ["rent", "sale"] }
+        }
+      }
+    },
+    {
+      "name": "get_feed_sample",
+      "title": "Inspect B2B managed data feed samples",
+      "description": "Inspect keyless 25-row normalized B2B real-estate feed samples across 12 US, UK, and EU portals with CSV and JSON download links.",
+      "endpoint": "GET https://listingrail.com/feeds/samples/{source}.json",
+      "authRequired": false,
+      "costCredits": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": true,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "zumper",
+              "zillow-rentals",
+              "craigslist",
+              "redfin",
+              "realtor",
+              "apartments-com",
+              "rightmove",
+              "zoopla",
+              "idealista",
+              "funda",
+              "leboncoin",
+              "immobiliare"
+            ]
+          },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 25 }
+        }
+      }
+    },
+    {
+      "name": "get_daily_diff_sample",
+      "title": "Read live daily property change diff sample",
+      "description": "Read the latest live 06:20 UTC daily monitor diff sample (new listings, price drops, and 2-check confirmed removals) from Manchester Rightmove and Zoopla monitors.",
+      "endpoint": "GET https://listingrail.com/v1/feed-sample",
+      "authRequired": false,
+      "costCredits": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": true,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string", "enum": ["rightmove", "zoopla"] },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 25 }
+        }
+      }
+    },
+    {
+      "name": "estimate_plan_and_pricing",
+      "title": "Recommend Listingrail plan and pricing",
+      "description": "Compare canonical Listingrail API, monitor, and managed data feed plans, compute per-listing cost and 20% annual prepaid savings, and recommend the lowest-cost plan.",
+      "endpoint": "client-side deterministic calculator",
+      "authRequired": false,
+      "costCredits": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "monthly_listings": { "type": "integer", "minimum": 0 },
+          "daily_monitors": { "type": "integer", "minimum": 0 },
+          "billing": { "type": "string", "enum": ["monthly", "annual"] }
+        }
+      }
+    },
+    {
+      "name": "search_listings",
+      "title": "Search live property listings",
+      "description": "Run a live real-time property search across 24 portals in 13 countries. Costs 1 credit per listing returned (0 on empty or portal error). Requires a Listingrail API key.",
+      "endpoint": "POST https://listingrail.com/v1/listings/search",
+      "authRequired": true,
+      "costCredits": "1 per listing returned (0 on empty or error)",
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": true,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["source", "location"],
+        "properties": {
+          "source": { "type": "string" },
+          "location": { "type": "string" },
+          "type": { "type": "string", "enum": ["rent", "sale"] },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50 },
+          "minPrice": { "type": "integer", "minimum": 0 },
+          "maxPrice": { "type": "integer", "minimum": 0 },
+          "minBeds": { "type": "integer", "minimum": 0 },
+          "api_key": { "type": "string" },
+          "include_raw": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "name": "get_listing_details",
+      "title": "Fetch full details for one property listing",
+      "description": "Fetch full listing details by URL for detail-capable Listingrail sources (realtor, redfin-rentals, craigslist). Costs 1 credit.",
+      "endpoint": "POST https://listingrail.com/v1/listings/details",
+      "authRequired": true,
+      "costCredits": 1,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": true,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": ["source", "url"],
+        "properties": {
+          "source": { "type": "string", "enum": ["realtor", "redfin-rentals", "craigslist"] },
+          "url": { "type": "string" },
+          "api_key": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "get_account_usage",
+      "title": "Check Listingrail credit balance and upgrade links",
+      "description": "Inspect the current Listingrail plan, remaining credits, period usage, and pre-filled Stripe checkout/upgrade links. Free (0 credits).",
+      "endpoint": "GET https://listingrail.com/v1/account",
+      "authRequired": true,
+      "costCredits": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "declarativeForms": [
+    {
+      "toolname": "request_free_api_key",
+      "tooldescription": "Request a free Listingrail API key (250 live property listings per month, 1 daily monitor, no credit card). Requires user confirmation before submit.",
+      "autosubmit": false,
+      "pages": ["https://listingrail.com/", "https://listingrail.com/pricing/", "https://listingrail.com/mcp/"]
+    },
+    {
+      "toolname": "request_custom_feed_quote",
+      "tooldescription": "Request a Managed Custom Real Estate Data Feed quote ($1,500+/mo; AWS S3 Parquet, Snowflake, BigQuery, Postgres, or Webhook). Requires user confirmation before submit.",
+      "autosubmit": false,
+      "pages": ["https://listingrail.com/feeds/", "https://listingrail.com/custom/"]
+    }
+  ],
+  "documentation": {
+    "agentsMd": "https://listingrail.com/agents.md",
+    "llmsTxt": "https://listingrail.com/llms.txt",
+    "llmsFullTxt": "https://listingrail.com/llms-full.txt",
+    "openApi": "https://listingrail.com/openapi.json",
+    "mcpServerCard": "https://listingrail.com/.well-known/mcp/server-card.json",
+    "agentSkillsIndex": "https://listingrail.com/.well-known/agent-skills/index.json",
+    "githubSdk": "https://github.com/benthepythondev00/listingrail-webmcp"
+  }
+}
